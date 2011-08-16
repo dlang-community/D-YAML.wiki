@@ -63,9 +63,7 @@ Your first D:YAML project
 -------------------------
 
 Create a directory for your project and in that directory, create a file called
-``input.yaml`` with the following contents:
-
-.. code-block:: yaml
+``input.yaml`` with the following contents::
 
    Hello World :
        - Hello
@@ -75,9 +73,7 @@ Create a directory for your project and in that directory, create a file called
 This will serve as input for our example.
 
 Now we need to parse it. Create a file called "main.d". Paste following code 
-into the file:
-
-.. code-block:: d
+into the file::
 
    import std.stdio;
    import yaml;
