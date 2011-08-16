@@ -1,0 +1,8 @@
+===========================
+Welcome to the D:YAML wiki!
+===========================
+
+* `Getting started <https://github.com/kiith-sa/D-YAML/wiki/Getting-Started>`_
+* `Custom YAML data types <https://github.com/kiith-sa/D-YAML/wiki/Custom-YAML-data-types>`_
+* `YAML syntax <https://github.com/kiith-sa/D-YAML/wiki/YAML-syntax>`_
+* `Differences between D:YAML and the YAML specification <https://github.com/kiith-sa/D-YAML/wiki/Differences-between-D:YAML-and-the-YAML-specification>`_
