@@ -165,5 +165,5 @@ Conclusion
 ^^^^^^^^^^
 
 You should now have a basic idea about how to use D:YAML. To learn more, look at
-the `API documentation <../api/index.html>`_ and other tutorials. You can find code for this
+the API documentation (in the package) and other tutorials. You can find code for this
 example in the ``example/getting_started`` directory in the package.
