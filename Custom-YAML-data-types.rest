@@ -32,7 +32,9 @@ struct type, and ``int opCmp(Object o)`` for classes. Note that the class
 reasons. 
 
 We will implement support for an RGB color type. It is implemented as the 
-following struct::
+following struct:
+
+.. code-block:: d
     
    struct Color
    {
@@ -58,7 +60,9 @@ to a *YAMLException* that will be thrown when loading the file.
 
 In this tutorial, we have functions to construct a color from a scalar, using 
 CSS-like format, RRGGBB, or from a mapping, where we use the following format:
-{r:RRR, g:GGG, b:BBB} . Code of these functions::
+{r:RRR, g:GGG, b:BBB} . Code of these functions:
+
+.. code-block:: d
 
    Color constructColorScalar(ref Node node)
    {
@@ -110,7 +114,9 @@ CSS-like format, RRGGBB, or from a mapping, where we use the following format:
    }
    
 Next, we need some YAML data using our new tag. Create a file called 
-``input.yaml`` with the following contents::
+``input.yaml`` with the following contents:
+
+.. code-block:: yaml
 
    scalar-red: !color FF0000
    scalar-orange: !color FFFF00
@@ -124,7 +130,9 @@ Next, we need some YAML data using our new tag. Create a file called
 You can see that we're using tag ``!color`` for scalar colors, and 
 ``!color-mapping`` for colors expressed as mappings. 
 
-Finally, the code to put it all together::
+Finally, the code to put it all together:
+
+.. code-block:: d
    
    void main()
    {
@@ -187,7 +195,9 @@ Note that resolvers added first override ones added later. If no resolver
 matches a scalar, YAML string tag is used. Therefore our custom values must not 
 be resolvable as any non-string YAML data type.
 
-Add this to your code to add implicit resolution of ``!color``::
+Add this to your code to add implicit resolution of ``!color``:
+
+.. code-block:: d
 
    //code from the previous example...
 
@@ -203,7 +213,9 @@ Add this to your code to add implicit resolution of ``!color``::
 
    //code from the previous example...
 
-Now, change contents of ``input.yaml`` to this::
+Now, change contents of ``input.yaml`` to this:
+
+.. code-block:: yaml
 
    scalar-red: FF0000
    scalar-orange: FFFF00
@@ -244,7 +256,9 @@ By default, tags are explicitly output for all non-default types. To make dumped
 tags implicit, you can pass a *Resolver* that will resolve them implicitly. Of 
 course, you will need to use an identical *Resolver* when loading the output.
 
-With the following code, we will add support for dumping the our Color type::
+With the following code, we will add support for dumping the our Color type:
+
+.. code-block:: d
 
    Node representColor(ref Node node, Representer representer)
    {
@@ -275,7 +289,9 @@ Since a type can only have one representer function, we don't dump *Color* both
 in the scalar and mapping formats we've used before. However, you can decide to
 dump the node with different formats/tags in the representer function itself. 
 E.g. you could dump the Color as a mapping based on some arbitrary condition, 
-such as the color being white::
+such as the color being white:
+
+.. code-block:: d
 
    void main()
    {
