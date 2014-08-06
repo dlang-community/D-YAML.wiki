@@ -66,11 +66,9 @@ sequences have syntax similar to D arrays::
    - Red
    - Green
    - Blue
-   ---
 
    #Flow context
    [Red, Green, Blue]
-   ---
 
    #Nested
    -
@@ -80,11 +78,9 @@ sequences have syntax similar to D arrays::
    -
      - Linux
      - BSD
-   ---
 
    #Nested flow
-   [ [Red, Green, Blue], [Linux, BSD] ]
-   ---
+   [[Red, Green, Blue], [Linux, BSD]]
 
    #Nested in a mapping
    Colors:
@@ -109,11 +105,9 @@ to D associative arrays, but with braces instead of brackets::
    CPU: Athlon
    GPU: Radeon
    OS: Linux
-   ---
 
    #Flow context
    {CPU: Athlon, GPU: Radeon, OS: Linux}
-   ---
 
    #Nested
    PC:
@@ -123,13 +117,11 @@ to D associative arrays, but with braces instead of brackets::
    Phone:
      CPU: Cortex
      GPU: PowerVR
-     OS: Android 
-   ---
+     OS: Android
 
    #Nested flow
    {PC: {CPU: Athlon, GPU: Radeon, OS: Debian}, 
     Phone: {CPU: Cortex, GPU: PowerVR, OS: Android}}
-   ---
 
    #Nested in a sequence
    - CPU: Athlon
@@ -175,7 +167,6 @@ With ``>``, the newlines between two non-empty lines are removed::
      Newlines are preserved
      First line
      Second line 
-   ---
 
    scalar: >
      Newlines are folded
@@ -222,16 +213,16 @@ Implicit tags::
 This table shows D types stored in *yaml.Node* default YAML tags are converted to.
 Some of these might change in the future (especially !!map and !!set).
 
-======================  ================
+======================  ====================
 YAML tag                D type
-======================  ================
+======================  ====================
 !!null                  yaml.YAMLNull
 !!bool                  bool
 !!int                   long
 !!float                 real
 !!binary                ubyte[]
-!!timestamp             datetime.SysTime
-!!map, !!omap, !!pairs  Node.Pair[]
-!!seq, !!set            Node[]
+!!timestamp             std.datetime.SysTime
+!!map, !!omap, !!pairs  yaml.Node.Pair[]
+!!seq, !!set            yaml.Node[]
 !!str                   string 
-======================  ================
+======================  ====================
