@@ -226,8 +226,7 @@ Representer
 -----------
 
 Now that you can load custom data types, it might be good to know how to dump 
-them. D:YAML uses the `Representer <../api/dyaml.representer.html>`_ class for 
-this purpose.
+them. D:YAML uses the *Representer* class for this purpose.
 
 *Representer* processes YAML nodes into plain mapping, sequence or scalar nodes
 ready for output. Just like with *Constructor*, this is done by user specified 
@@ -270,8 +269,7 @@ First we get the *Color* from the node. Then we convert it to a string with the
 CSS-like format we've used before. Finally, we use the *representScalar()* 
 method of *Representer* to get a scalar node ready for output. There are 
 corresponding *representMapping()* and *representSequence()* methods
-as well, with examples in the 
-`Resolver API documentation <../api/dyaml.resolver.html>`_. 
+as well, with examples in the Resolver API documentation. 
 
 Since a type can only have one representer function, we don't dump *Color* both 
 in the scalar and mapping formats we've used before. However, you can decide to
