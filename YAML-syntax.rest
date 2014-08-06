@@ -27,13 +27,17 @@ Documents
 A YAML stream consists of one or more documents starting with ``---`` and
 optionally ending with ``...`` . ``---`` can be left out for the first document.
 
-Single document with no explicit start or end::
+Single document with no explicit start or end:
+
+.. code-block:: yaml
 
    - Red
    - Green
    - Blue
 
-Same document with explicit start and end::
+Same document with explicit start and end:
+
+.. code-block:: yaml
 
    ---
    - Red
@@ -41,7 +45,9 @@ Same document with explicit start and end::
    - Blue
    ...
 
-A stream containing multiple documents::
+A stream containing multiple documents:
+
+.. code-block:: yaml
 
    ---
    - Red
@@ -60,7 +66,9 @@ Sequences
 
 Sequences are arrays of nodes of any type, similar e.g. to Python lists.
 In block context, each item begins with hyphen+space "- ". In flow context,
-sequences have syntax similar to D arrays::
+sequences have syntax similar to D arrays:
+
+.. code-block:: yaml
 
    #Block context
    - Red
@@ -99,7 +107,9 @@ Mappings
 Mappings are associative arrays where each key and value can be of any type, 
 similar e.g. to Python dictionaries. In block context, keys and values are
 separated by colon+space ": ". In flow context, mappings have syntax similar
-to D associative arrays, but with braces instead of brackets::
+to D associative arrays, but with braces instead of brackets:
+
+.. code-block:: yaml
 
    #Block context
    CPU: Athlon
@@ -131,7 +141,9 @@ to D associative arrays, but with braces instead of brackets::
      GPU: PowerVR
      OS: Android
 
-Complex keys start with question mark+space "? "::
+Complex keys start with question mark+space "? ":
+
+.. code-block:: yaml
 
    #Nested in a sequence
    ? [CPU, GPU]: [Athlon, Radeon]
@@ -146,22 +158,30 @@ Scalars are simple values such as integers, strings, timestamps and so on.
 There are multiple scalar styles.
 
 Plain scalars use no quotes, start with the first non-space and end with the 
-last non-space character::
+last non-space character:
+
+.. code-block:: yaml
 
    scalar: Plain scalar 
 
 Single quoted scalars start and end with single quotes. A single quote is 
-represented by a pair of single quotes ''::
+represented by a pair of single quotes '':
+
+.. code-block:: yaml
 
    scalar: 'Single quoted scalar ending with some spaces    '
 
-Double quoted scalars support C-style escape sequences::
+Double quoted scalars support C-style escape sequences:
+
+.. code-block:: yaml
 
    scalar: "Double quoted scalar \n with some \\ escape sequences"
 
 Block scalars are convenient for multi-line values. They start either with
 ``|`` or with ``>``. With ``|``, the newlines in the scalar are preserved.
-With ``>``, the newlines between two non-empty lines are removed::
+With ``>``, the newlines between two non-empty lines are removed:
+
+.. code-block:: yaml
 
    scalar: |
      Newlines are preserved
@@ -184,7 +204,9 @@ Anchors and aliases can reduce size of YAML code by allowing you to define a
 value once, assign an anchor to it and use alias referring to that anchor 
 anywhere else you need that value. It is possible to use this to create 
 recursive data structures and some parsers support this; however, D:YAML does
-not (this might change in the future, but it is unlikely)::
+not (this might change in the future, but it is unlikely):
+
+.. code-block:: yaml
 
    Person: &AD
      gender: male
@@ -200,12 +222,16 @@ Tags are identifiers that specify data types of YAML nodes. Most default YAML
 tags are resolved implicitly, so there is no need to specify them. D:YAML also
 supports implicit resolution for custom, user specified tags.
 
-Explicitly specified tags::
+Explicitly specified tags:
+
+.. code-block:: yaml
 
    answer: !!int "42"
    name:   !!str "Arthur Dent"
 
-Implicit tags::
+Implicit tags:
+
+.. code-block:: yaml
 
    answer: 42        #int
    name: Arthur Dent #string
