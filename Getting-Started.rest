@@ -172,5 +172,5 @@ Conclusion
 ^^^^^^^^^^
 
 You should now have a basic idea about how to use D:YAML. To learn more, look at the
-`API documentation <https://github.com/dlang-community/D-YAML/tree/master/doc/html/apiindex.html>`_ and other tutorials. You can find code for this
+`API documentation <https://github.com/dlang-community/D-YAML/tree/master/doc/html/api/index.html>`_ and other tutorials. You can find code for this
 example in the ``example/getting_started`` directory in the package.
