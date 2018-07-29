@@ -60,7 +60,7 @@ into the file:
 .. code-block:: d
 
    import std.stdio;
-   import yaml;
+   import dyaml;
 
    void main()
    {
